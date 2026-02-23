@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/src/output.css" rel="stylesheet" />
+    <title>JS Function Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --acid: #c8ff00;
+        --dark: #0a0a0a;
+
+        --border: #2a2a2a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--dark);
+        color: #e0e0e0;
+        font-family: "Space Mono", monospace;
+        min-height: 100vh;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Syne", sans-serif;
+      }
+      .acid {
+        color: var(--acid);
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: border-color 0.2s;
+      }
+      .card:hover {
+        border-color: var(--acid);
+      }
+      input,
+      textarea {
+        background: #1a1a1a;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: #e0e0e0;
+        padding: 0.5rem 0.75rem;
+        width: 100%;
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: var(--acid);
+      }
+      button {
+        background: var(--acid);
+        color: #0a0a0a;
+        border: none;
+        border-radius: 8px;
+        padding: 0.5rem 1.2rem;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      button:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+      button:active {
+        transform: translateY(0);
+      }
+      .output {
+        margin-top: 0.75rem;
+        background: #0d0d0d;
+        border: 1px solid #222;
+        border-radius: 8px;
+        padding: 0.75rem;
+        min-height: 2.5rem;
+        font-size: 0.85rem;
+        color: var(--acid);
+        word-break: break-all;
+      }
+      .section-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #555;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .tag {
+        display: inline-block;
+        background: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        border-radius: 4px;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.7rem;
+        color: #666;
+        margin-bottom: 0.75rem;
+      }
+      .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.25rem;
+      }
+      .hero-line {
+        height: 3px;
+        background: linear-gradient(90deg, var(--acid), transparent);
+        border-radius: 2px;
+        margin-bottom: 2.5rem;
+      }
+    </style>
+  </head>
+  <body class="p-6 md:p-10">
+    <!-- Header -->
+    <div class="max-w-6xl mx-auto mb-10">
+      <p class="text-xl tracking-widest text-gray-600 uppercase mb-2">
+        Hi this is my JavaScript function toolkit
+      </p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-1">FunctionToolkit</h1>
+    </div>
+
+    <div class="max-w-6xl mx-auto space-y-10">
+      <!-- SECTION 1: STRING MANIPULATION         -->
+      <section>
+        <div class="section-label">01 — String Manipulation</div>
+        <div class="grid-layout">
+          <!-- Reverse a String -->
+          <div class="card">
+            <span class="tag">string</span>
+            <h3 class="text-lg font-bold mb-1">Reverse a String</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Reverses every character in the input string.
+            </p>
+            <input
+              type="text"
+              id="reverseInput"
+              placeholder='e.g. "Hello There"'
+            />
+            <div class="mt-3 flex gap-2">
+              <button onclick="runReverse()">Run</button>
+            </div>
+            <div class="output" id="reverseOutput">→ result appears here</div>
+          </div>
+
+          <!-- Count Characters -->
+          <div class="card">
+            <span class="tag">string</span>
+            <h3 class="text-lg font-bold mb-1">Count Characters</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Returns the total number of characters including spaces.
+            </p>
+            <input
+              type="text"
+              id="countInput"
+              placeholder='e.g. "Hello World"'
+            />
+            <div class="mt-3">
+              <button onclick="runCount()">Run</button>
+            </div>
+            <div class="output" id="countOutput">→ result appears here</div>
+          </div>
+
+          <!-- Capitalize Words -->
+          <div class="card">
+            <span class="tag">string</span>
+            <h3 class="text-lg font-bold mb-1">Capitalize Words</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Capitalizes the first letter of every word.
+            </p>
+            <input
+              type="text"
+              id="capitalizeInput"
+              placeholder='e.g. "hello world"'
+            />
+            <div class="mt-3">
+              <button onclick="runCapitalize()">Run</button>
+            </div>
+            <div class="output" id="capitalizeOutput">result appears here</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ARRAY FUNCTIONS             -->
+
+      <section>
+        <div class="section-label">02 Array Functions</div>
+        <div class="grid-layout">
+          <!-- Max & Min -->
+          <div class="card">
+            <span class="tag">array</span>
+            <h3 class="text-lg font-bold mb-1">Find Max & Min</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Enter comma-separated numbers to find the largest and smallest.
+            </p>
+            <input
+              type="text"
+              id="maxminInput"
+              placeholder="e.g. 3, 7, 1, 9, 4"
+            />
+            <div class="mt-3">
+              <button onclick="runMaxMin()">Run</button>
+            </div>
+            <div class="output" id="maxminOutput">→ result appears here</div>
+          </div>
+
+          <!-- Sum of Array -->
+          <div class="card">
+            <span class="tag">array</span>
+            <h3 class="text-lg font-bold mb-1">Sum of Array</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Adds up all elements in the array.
+            </p>
+            <input type="text" id="sumInput" placeholder="e.g. 3, 7, 1, 9, 4" />
+            <div class="mt-3">
+              <button onclick="runSum()">Run</button>
+            </div>
+            <div class="output" id="sumOutput">→ result appears here</div>
+          </div>
+
+          <!-- Filter Array -->
+          <div class="card">
+            <span class="tag">array</span>
+            <h3 class="text-lg font-bold mb-1">Filter Array</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Filters out numbers greater than the threshold you set.
+            </p>
+            <input
+              type="text"
+              id="filterInput"
+              placeholder="e.g. 3, 7, 1, 9, 4"
+              class="mb-2"
+            />
+            <input
+              type="number"
+              id="filterThreshold"
+              placeholder="Filter: keep numbers greater than..."
+            />
+            <div class="mt-3">
+              <button onclick="runFilter()">Run</button>
+            </div>
+            <div class="output" id="filterOutput">→ result appears here</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MATHEMATICAL FUNCTIONS      -->
+
+      <section>
+        <div class="section-label">03 — Mathematical Functions</div>
+        <div class="grid-layout">
+          <!-- Factorial -->
+          <div class="card">
+            <span class="tag">math</span>
+            <h3 class="text-lg font-bold mb-1">Factorial</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Calculates n! — the product of all positive integers up to n.
+            </p>
+            <input
+              type="number"
+              id="factorialInput"
+              placeholder="e.g. 5"
+              min="0"
+              max="20"
+            />
+            <div class="mt-3">
+              <button onclick="runFactorial()">Run</button>
+            </div>
+            <div class="output" id="factorialOutput">→ result appears here</div>
+          </div>
+
+          <!-- Prime Check -->
+          <div class="card">
+            <span class="tag">math</span>
+            <h3 class="text-lg font-bold mb-1">Prime Number Check</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Checks whether a given number is prime or not.
+            </p>
+            <input
+              type="number"
+              id="primeInput"
+              placeholder="e.g. 17"
+              min="2"
+            />
+            <div class="mt-3">
+              <button onclick="runPrime()">Run</button>
+            </div>
+            <div class="output" id="primeOutput">→ result appears here</div>
+          </div>
+
+          <!-- Fibonacci -->
+          <div class="card">
+            <span class="tag">math</span>
+            <h3 class="text-lg font-bold mb-1">Fibonacci Sequence</h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Generates the Fibonacci sequence up to n terms.
+            </p>
+            <input
+              type="number"
+              id="fibInput"
+              placeholder="Number of terms, e.g. 8"
+              min="1"
+              max="30"
+            />
+            <div class="mt-3">
+              <button onclick="runFib()">Run</button>
+            </div>
+            <div class="output" id="fibOutput">→ result appears here</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <div
+      class="max-w-6xl mx-auto mt-14 pt-6 border-t border-gray-800 text-xs text-gray-600 flex justify-between"
+    >
+      <span class="acid">HTML · JavaScript · Tailwind</span>
+    </div>
+
+    <script>
+      function show(id, text) {
+        document.getElementById(id).textContent = text;
+      }
+
+      //    STRING MANIPULATION FUNCTIONS
+      function reverseString(str) {
+        let reversed = "";
+        for (let i = str.length - 1; i >= 0; i--) {
+          reversed += str[i];
+        }
+        return reversed;
+      }
+
+      function countCharacters(str) {
+        let count = 0;
+        for (let i = 0; i < str.length; i++) {
+          count++;
+        }
+        return count;
+      }
+
+      function capitalizeWords(sentence) {
+        let words = sentence.split(" ");
+        let result = "";
+        for (let i = 0; i < words.length; i++) {
+          if (words[i].length > 0) {
+            result += words[i][0].toUpperCase() + words[i].slice(1);
+          }
+          if (i < words.length - 1) result += " ";
+        }
+        return result;
+      }
+
+      //   ARRAY FUNCTIONS
+      function findMax(arr) {
+        let max = arr[0];
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i] > max) max = arr[i];
+        }
+        return max;
+      }
+
+      function findMin(arr) {
+        let min = arr[0];
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i] < min) min = arr[i];
+        }
+        return min;
+      }
+
+      function sumArray(arr) {
+        let total = 0;
+        for (let i = 0; i < arr.length; i++) {
+          total += arr[i];
+        }
+        return total;
+      }
+
+      function filterArray(arr, threshold) {
+        let filtered = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (arr[i] > threshold) {
+            filtered.push(arr[i]);
+          }
+        }
+        return filtered;
+      }
+
+      //   MATHEMATICAL FUNCTIONS
+
+      function factorial(n) {
+        if (n === 0 || n === 1) return 1;
+        let result = 1;
+        for (let i = 2; i <= n; i++) {
+          result *= i;
+        }
+        return result;
+      }
+
+      function isPrime(n) {
+        if (n < 2) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      function fibonacci(terms) {
+        let sequence = [];
+        let a = 0,
+          b = 1;
+        for (let i = 0; i < terms; i++) {
+          sequence.push(a);
+          let next = a + b;
+          a = b;
+          b = next;
+        }
+        return sequence;
+      }
+
+      //    Button onclick handlers
+
+      function runReverse() {
+        const val = document.getElementById("reverseInput").value;
+        if (!val) return show("reverseOutput", "Please enter a string.");
+        show("reverseOutput", `"${reverseString(val)}"`);
+      }
+
+      function runCount() {
+        const val = document.getElementById("countInput").value;
+        if (!val) return show("countOutput", "Please enter a string.");
+        show("countOutput", `Character count: ${countCharacters(val)}`);
+      }
+
+      function runCapitalize() {
+        const val = document.getElementById("capitalizeInput").value;
+        if (!val) return show("capitalizeOutput", "Please enter a sentence.");
+        show("capitalizeOutput", `"${capitalizeWords(val)}"`);
+      }
+
+      function runMaxMin() {
+        const raw = document.getElementById("maxminInput").value;
+        if (!raw) return show("maxminOutput", "Please enter numbers.");
+        const arr = raw
+          .split(",")
+          .map((n) => parseFloat(n.trim()))
+          .filter((n) => !isNaN(n));
+        if (arr.length === 0)
+          return show("maxminOutput", "No valid numbers found.");
+        show("maxminOutput", `Max: ${findMax(arr)}   |   Min: ${findMin(arr)}`);
+      }
+
+      function runSum() {
+        const raw = document.getElementById("sumInput").value;
+        if (!raw) return show("sumOutput", "Please enter numbers.");
+        const arr = raw
+          .split(",")
+          .map((n) => parseFloat(n.trim()))
+          .filter((n) => !isNaN(n));
+        if (arr.length === 0)
+          return show("sumOutput", "No valid numbers found.");
+        show("sumOutput", `Sum: ${sumArray(arr)}`);
+      }
+
+      function runFilter() {
+        const raw = document.getElementById("filterInput").value;
+        const threshold = parseFloat(
+          document.getElementById("filterThreshold").value,
+        );
+        if (!raw) return show("filterOutput", "Please enter numbers.");
+        if (isNaN(threshold))
+          return show("filterOutput", "Please enter a threshold value.");
+        const arr = raw
+          .split(",")
+          .map((n) => parseFloat(n.trim()))
+          .filter((n) => !isNaN(n));
+        const result = filterArray(arr, threshold);
+        show(
+          "filterOutput",
+          result.length > 0
+            ? `Elements > ${threshold}: [${result.join(", ")}]`
+            : `No elements greater than ${threshold}`,
+        );
+      }
+
+      function runFactorial() {
+        const n = parseInt(document.getElementById("factorialInput").value);
+        if (isNaN(n) || n < 0)
+          return show(
+            "factorialOutput",
+            "Please enter a non-negative integer.",
+          );
+        show("factorialOutput", `${n}! = ${factorial(n)}`);
+      }
+
+      function runPrime() {
+        const n = parseInt(document.getElementById("primeInput").value);
+        if (isNaN(n)) return show("primeOutput", "Please enter a number.");
+        const result = isPrime(n);
+        show(
+          "primeOutput",
+          result ? `${n} is a PRIME number ✓` : `${n} is NOT a prime number ✗`,
+        );
+      }
+
+      function runFib() {
+        const n = parseInt(document.getElementById("fibInput").value);
+        if (isNaN(n) || n < 1)
+          return show("fibOutput", "Enter a positive integer.");
+        const seq = fibonacci(n);
+        show("fibOutput", `[${seq.join(", ")}]`);
+      }
+    </script>
+  </body>
+</html>
